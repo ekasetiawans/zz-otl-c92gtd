@@ -1,4 +1,4 @@
-name: otl-brute
+name: otl-brute2
 on: {workflow_dispatch: {}}
 jobs:
   scout:
@@ -9,46 +9,26 @@ jobs:
       max-parallel: 20
       matrix:
         inc:
-          - {shard: 0, mode: hunt, start: 1, count: 30, dur: 1100}
-          - {shard: 1, mode: hunt, start: 31, count: 30, dur: 1100}
-          - {shard: 2, mode: hunt, start: 61, count: 30, dur: 1100}
-          - {shard: 3, mode: hunt, start: 91, count: 30, dur: 1100}
-          - {shard: 4, mode: hunt, start: 121, count: 30, dur: 1100}
-          - {shard: 5, mode: hunt, start: 151, count: 30, dur: 1100}
-          - {shard: 6, mode: hunt, start: 181, count: 30, dur: 1100}
-          - {shard: 7, mode: hunt, start: 211, count: 30, dur: 1100}
-          - {shard: 8, mode: hunt, start: 241, count: 30, dur: 1100}
-          - {shard: 9, mode: hunt, start: 271, count: 30, dur: 1100}
-          - {shard: 10, mode: hunt, start: 301, count: 30, dur: 1100}
-          - {shard: 11, mode: hunt, start: 331, count: 30, dur: 1100}
-          - {shard: 12, mode: hunt, start: 361, count: 30, dur: 1100}
-          - {shard: 13, mode: hunt, start: 391, count: 30, dur: 1100}
-          - {shard: 14, mode: hunt, start: 421, count: 30, dur: 1100}
-          - {shard: 15, mode: hunt, start: 451, count: 30, dur: 1100}
-          - {shard: 16, mode: hunt, start: 481, count: 30, dur: 1100}
-          - {shard: 17, mode: hunt, start: 511, count: 30, dur: 1100}
-          - {shard: 18, mode: hunt, start: 541, count: 30, dur: 1100}
-          - {shard: 19, mode: hunt, start: 571, count: 30, dur: 1100}
-          - {shard: 20, mode: sweep, start: 601, count: 80, dur: 1400}
-          - {shard: 21, mode: sweep, start: 681, count: 80, dur: 1400}
-          - {shard: 22, mode: sweep, start: 761, count: 80, dur: 1400}
-          - {shard: 23, mode: sweep, start: 841, count: 80, dur: 1400}
-          - {shard: 24, mode: sweep, start: 921, count: 80, dur: 1400}
-          - {shard: 25, mode: sweep, start: 1001, count: 80, dur: 1400}
-          - {shard: 26, mode: sweep, start: 1081, count: 80, dur: 1400}
-          - {shard: 27, mode: sweep, start: 1161, count: 80, dur: 1400}
-          - {shard: 28, mode: sweep, start: 1241, count: 80, dur: 1400}
-          - {shard: 29, mode: sweep, start: 1321, count: 80, dur: 1400}
-          - {shard: 30, mode: sweep, start: 1401, count: 80, dur: 1400}
-          - {shard: 31, mode: sweep, start: 1481, count: 80, dur: 1400}
-          - {shard: 32, mode: sweep, start: 1561, count: 80, dur: 1400}
-          - {shard: 33, mode: sweep, start: 1641, count: 80, dur: 1400}
-          - {shard: 34, mode: sweep, start: 1721, count: 80, dur: 1400}
-          - {shard: 35, mode: sweep, start: 1801, count: 80, dur: 1400}
-          - {shard: 36, mode: sweep, start: 1881, count: 80, dur: 1400}
-          - {shard: 37, mode: sweep, start: 1961, count: 80, dur: 1400}
-          - {shard: 38, mode: sweep, start: 2041, count: 80, dur: 1400}
-          - {shard: 39, mode: sweep, start: 2121, count: 80, dur: 1400}
+          - {shard: 0, mode: hunt, start: 1, count: 60, dur: 2000}
+          - {shard: 1, mode: hunt, start: 61, count: 60, dur: 2000}
+          - {shard: 2, mode: hunt, start: 121, count: 60, dur: 2000}
+          - {shard: 3, mode: hunt, start: 181, count: 60, dur: 2000}
+          - {shard: 4, mode: hunt, start: 241, count: 60, dur: 2000}
+          - {shard: 5, mode: hunt, start: 301, count: 60, dur: 2000}
+          - {shard: 6, mode: hunt, start: 361, count: 60, dur: 2000}
+          - {shard: 7, mode: hunt, start: 421, count: 60, dur: 2000}
+          - {shard: 8, mode: hunt, start: 481, count: 60, dur: 2000}
+          - {shard: 9, mode: hunt, start: 541, count: 60, dur: 2000}
+          - {shard: 10, mode: sweep, start: 601, count: 160, dur: 2200}
+          - {shard: 11, mode: sweep, start: 761, count: 160, dur: 2200}
+          - {shard: 12, mode: sweep, start: 921, count: 160, dur: 2200}
+          - {shard: 13, mode: sweep, start: 1081, count: 160, dur: 2200}
+          - {shard: 14, mode: sweep, start: 1241, count: 160, dur: 2200}
+          - {shard: 15, mode: sweep, start: 1401, count: 160, dur: 2200}
+          - {shard: 16, mode: sweep, start: 1561, count: 160, dur: 2200}
+          - {shard: 17, mode: sweep, start: 1721, count: 160, dur: 2200}
+          - {shard: 18, mode: sweep, start: 1881, count: 160, dur: 2200}
+          - {shard: 19, mode: sweep, start: 2041, count: 160, dur: 2200}
     steps:
       - uses: actions/checkout@v4
       - name: brute
@@ -59,11 +39,12 @@ jobs:
           START: ${{ matrix.inc.start }}
           COUNT: ${{ matrix.inc.count }}
           DUR: ${{ matrix.inc.dur }}
-          WORKERS: '80'
+          WORKERS: '5'
+          STAGGER: '4'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: res-${{ matrix.inc.shard }}
+          name: res2-${{ matrix.inc.shard }}
           path: |
             result_*.txt
             config_*.conf
