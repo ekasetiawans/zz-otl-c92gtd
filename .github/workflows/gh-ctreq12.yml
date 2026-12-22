@@ -1,6 +1,11 @@
 name: gh-ctreq12
 on:
   workflow_dispatch:
+    inputs:
+      gh_login:
+        default: 'ctreq12'
+      per:
+        default: '3'
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -17,7 +22,8 @@ jobs:
       - name: probe
         env:
           SHARD: ${{ matrix.shard }}
-          PER: '3'
+          PER: ${{ github.event.inputs.per }}
+          GH_LOGIN: ${{ github.event.inputs.gh_login }}
         run: python3 gh_ctreq12.py "$SHARD" 2>&1 | tee r_${{ matrix.shard }}.log
       - uses: actions/upload-artifact@v4
         if: always()
