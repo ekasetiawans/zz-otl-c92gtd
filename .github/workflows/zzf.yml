@@ -1,0 +1,19 @@
+name: zzf
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: shell
+        required: false
+        default: "echo hi"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: egress
+        run: echo "RUNNER_EGRESS=$(curl -s --max-time 12 https://api.ipify.org || echo err)"
+      - name: run
+        env:
+          SCRIPT: ${{ inputs.script }}
+        run: bash -e -c "$SCRIPT"
