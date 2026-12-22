@@ -1,0 +1,68 @@
+name: otl-brute
+on: {workflow_dispatch: {}}
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        inc:
+          - {shard: 0, mode: hunt, start: 1, count: 12, dur: 1500}
+          - {shard: 1, mode: hunt, start: 13, count: 12, dur: 1500}
+          - {shard: 2, mode: hunt, start: 25, count: 12, dur: 1500}
+          - {shard: 3, mode: hunt, start: 37, count: 12, dur: 1500}
+          - {shard: 4, mode: hunt, start: 49, count: 12, dur: 1500}
+          - {shard: 5, mode: hunt, start: 61, count: 12, dur: 1500}
+          - {shard: 6, mode: hunt, start: 73, count: 12, dur: 1500}
+          - {shard: 7, mode: hunt, start: 85, count: 12, dur: 1500}
+          - {shard: 8, mode: hunt, start: 97, count: 12, dur: 1500}
+          - {shard: 9, mode: hunt, start: 109, count: 12, dur: 1500}
+          - {shard: 10, mode: hunt, start: 121, count: 12, dur: 1500}
+          - {shard: 11, mode: hunt, start: 133, count: 12, dur: 1500}
+          - {shard: 12, mode: hunt, start: 145, count: 12, dur: 1500}
+          - {shard: 13, mode: hunt, start: 157, count: 12, dur: 1500}
+          - {shard: 14, mode: hunt, start: 169, count: 12, dur: 1500}
+          - {shard: 15, mode: hunt, start: 181, count: 12, dur: 1500}
+          - {shard: 16, mode: hunt, start: 193, count: 12, dur: 1500}
+          - {shard: 17, mode: hunt, start: 205, count: 12, dur: 1500}
+          - {shard: 18, mode: hunt, start: 217, count: 12, dur: 1500}
+          - {shard: 19, mode: hunt, start: 229, count: 12, dur: 1500}
+          - {shard: 20, mode: sweep, start: 241, count: 38, dur: 1500}
+          - {shard: 21, mode: sweep, start: 279, count: 38, dur: 1500}
+          - {shard: 22, mode: sweep, start: 317, count: 38, dur: 1500}
+          - {shard: 23, mode: sweep, start: 355, count: 38, dur: 1500}
+          - {shard: 24, mode: sweep, start: 393, count: 38, dur: 1500}
+          - {shard: 25, mode: sweep, start: 431, count: 38, dur: 1500}
+          - {shard: 26, mode: sweep, start: 469, count: 38, dur: 1500}
+          - {shard: 27, mode: sweep, start: 507, count: 38, dur: 1500}
+          - {shard: 28, mode: sweep, start: 545, count: 38, dur: 1500}
+          - {shard: 29, mode: sweep, start: 583, count: 38, dur: 1500}
+          - {shard: 30, mode: sweep, start: 621, count: 38, dur: 1500}
+          - {shard: 31, mode: sweep, start: 659, count: 38, dur: 1500}
+          - {shard: 32, mode: sweep, start: 697, count: 38, dur: 1500}
+          - {shard: 33, mode: sweep, start: 735, count: 38, dur: 1500}
+          - {shard: 34, mode: sweep, start: 773, count: 38, dur: 1500}
+          - {shard: 35, mode: sweep, start: 811, count: 38, dur: 1500}
+          - {shard: 36, mode: sweep, start: 849, count: 38, dur: 1500}
+          - {shard: 37, mode: sweep, start: 887, count: 38, dur: 1500}
+          - {shard: 38, mode: sweep, start: 925, count: 38, dur: 1500}
+          - {shard: 39, mode: sweep, start: 963, count: 38, dur: 1500}
+    steps:
+      - uses: actions/checkout@v4
+      - name: brute
+        run: python3 otl.py
+        env:
+          SHARD: ${{ matrix.inc.shard }}
+          MODE: ${{ matrix.inc.mode }}
+          START: ${{ matrix.inc.start }}
+          COUNT: ${{ matrix.inc.count }}
+          DUR: ${{ matrix.inc.dur }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: res-${{ matrix.inc.shard }}
+          path: |
+            result_*.txt
+            config_*.conf
+          if-no-files-found: warn
